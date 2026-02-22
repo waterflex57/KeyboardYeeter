@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Yeeter - Rhythm Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-content">
+                <h1 class="game-title">
+                    <span class="glow">KEYBOARD</span>
+                    <span class="glow">YEETER</span>
+                </h1>
+                <div class="menu-buttons">
+                    <button class="menu-btn" id="start-btn">
+                        <span>START GAME</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button class="menu-btn" id="levels-btn">
+                        <span>SELECT LEVEL</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button class="menu-btn" id="instructions-btn">
+                        <span>INSTRUCTIONS</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+            <div class="particles"></div>
+        </div>
+
+        <!-- Level Select Screen -->
+        <div id="level-select" class="screen">
+            <div class="screen-header">
+                <h2 class="glow">SELECT LEVEL</h2>
+                <button class="back-btn" id="back-to-menu">← BACK</button>
+            </div>
+            <div id="level-grid" class="level-grid"></div>
+        </div>
+
+        <!-- Instructions Screen -->
+        <div id="instructions" class="screen">
+            <div class="screen-header">
+                <h2 class="glow">INSTRUCTIONS</h2>
+                <button class="back-btn" id="back-to-menu-2">← BACK</button>
+            </div>
+            <div class="instructions-content">
+                <div class="instruction-item">
+                    <h3>PRESS</h3>
+                    <p>Press the key when it reaches the target line</p>
+                </div>
+                <div class="instruction-item">
+                    <h3>MULTI PRESS</h3>
+                    <p>Press multiple keys simultaneously</p>
+                </div>
+                <div class="instruction-item">
+                    <h3>SCORING</h3>
+                    <p>Perfect timing = 100 points<br>Good timing = 50 points<br>Miss = 0 points</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <span id="level-name" class="glow"></span>
+                    <span id="score">Score: 0</span>
+                </div>
+                <div class="game-stats">
+                    <span id="combo">Combo: 0</span>
+                    <span id="accuracy">Accuracy: 100%</span>
+                </div>
+            </div>
+            <div id="game-area">
+                <div id="target-line"></div>
+                <div id="keys-container"></div>
+                <div id="notes-container"></div>
+            </div>
+            <div class="game-controls">
+                <button class="control-btn" id="pause-btn">PAUSE</button>
+                <button class="control-btn" id="quit-btn">QUIT</button>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen overlay">
+            <div class="pause-content">
+                <h2 class="glow">PAUSED</h2>
+                <button class="menu-btn" id="resume-btn">RESUME</button>
+                <button class="menu-btn" id="quit-pause-btn">QUIT</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen overlay">
+            <div class="results-content">
+                <h2 class="glow">LEVEL COMPLETE</h2>
+                <div class="results-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Score</span>
+                        <span class="stat-value" id="final-score">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Accuracy</span>
+                        <span class="stat-value" id="final-accuracy">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Max Combo</span>
+                        <span class="stat-value" id="final-combo">0</span>
+                    </div>
+                </div>
+                <div class="results-buttons">
+                    <button class="menu-btn" id="next-level-btn">NEXT LEVEL</button>
+                    <button class="menu-btn" id="retry-btn">RETRY</button>
+                    <button class="menu-btn" id="menu-btn">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
